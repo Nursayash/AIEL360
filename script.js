@@ -4,6 +4,20 @@ const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwNfhW1Ifx1BE8j2tDyO
 const WHATSAPP_NUMBER = "77003810992";
 const $ = (id) => document.getElementById(id);
 
+/* Телефондағы мәзір */
+function setMenu(open) {
+  $("nav").classList.toggle("open", open);
+  $("nav-toggle").setAttribute("aria-expanded", String(open));
+}
+$("nav-toggle").addEventListener("click", () => setMenu(!$("nav").classList.contains("open")));
+$("nav-links").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("nav").classList.contains("open")) {
+    setMenu(false);
+    $("nav-toggle").focus();
+  }
+});
+
 /* Модульдер: шеңбердегі доғаны басқанда немесе сілтемемен келгенде ашылады */
 document.querySelectorAll('a[href^="#modul-"]').forEach((a) =>
   a.addEventListener("click", () => { $(a.getAttribute("href").slice(1)).open = true; })
@@ -12,6 +26,25 @@ const target = location.hash && $(location.hash.slice(1));
 if (target && target.tagName === "DETAILS") {
   target.open = true;
   target.scrollIntoView();
+}
+
+/* Бөлімдер экранға кіргенде баяу шығады */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      reveal.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(
+    ".about h2, .about p, .modules h2, .module, .frame picture, .teacher-text, .included-head, .included li, .price-grid > *, .signup-grid > *, .motto, .contacts"
+  ).forEach((el) => {
+    const index = [...el.parentNode.children].indexOf(el);
+    el.style.setProperty("--d", Math.min(index, 6) * 0.08 + "s");
+    el.classList.add("reveal");
+    reveal.observe(el);
+  });
 }
 
 /* Телефондағы жабысқақ батырма: бас экран батырмасы, форма не төменгі бөлік көрінсе, жасырынады */
