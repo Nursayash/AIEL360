@@ -74,8 +74,8 @@ h2 {
 .nav.open .nav-links { display: block; }
 .nav-links a:not(.btn) { display: block; padding-block: .7rem; font-weight: 600; text-decoration: none; }
 .nav-links a:not(.btn):hover { color: var(--burgundy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-.nav-links a.nav-wa { margin-top: .5rem; padding: .85rem 1.25rem; border: 2px solid var(--burgundy); border-radius: 999px; color: var(--burgundy); line-height: 1.3; text-align: center; white-space: nowrap; }
-.nav-links a.nav-wa:hover { background: var(--burgundy); color: var(--white); text-decoration: none; }
+.nav-links a.nav-wa { margin-top: .5rem; padding: .85rem 1.25rem; border: 2px solid #8edcae; border-radius: 999px; background: #edfaf2; color: #17804a; line-height: 1.3; text-align: center; white-space: nowrap; }
+.nav-links a.nav-wa:hover { background: #17804a; border-color: #17804a; color: var(--white); text-decoration: none; }
 .nav-links .btn { display: block; margin-top: .75rem; }
 
 /* Бас экран */
@@ -170,9 +170,9 @@ h1 {
 
 /* Ұстаз */
 .teacher { position: relative; background: linear-gradient(120deg, #ffc9c8, var(--rose)); overflow: hidden; }
-.teacher::before, .teacher::after { content: ""; position: absolute; width: clamp(260px, 42vw, 600px); aspect-ratio: 600 / 340; background: url("assets/flower-branch.svg") center / contain no-repeat; opacity: .75; }
-.teacher::before { transform-origin: 100% 0; animation: sway 3.5s ease-in-out infinite alternate; top: 0; right: -1.5rem; width: clamp(180px, 27vw, 420px); }
-.teacher::after { bottom: 0; left: -1.5rem; transform: rotate(180deg); transform-origin: 50% 50%; animation: sway-flip 4s ease-in-out infinite alternate; }
+.teacher::before, .teacher::after { will-change: transform; content: ""; position: absolute; width: clamp(260px, 42vw, 600px); aspect-ratio: 600 / 340; background: url("assets/flower-branch.svg") center / contain no-repeat; opacity: .75; }
+.teacher::before { transform-origin: 100% 0; animation: sway 3.4s cubic-bezier(.45, 0, .55, 1) infinite alternate; top: 0; right: -1.5rem; width: clamp(180px, 27vw, 420px); }
+.teacher::after { bottom: 0; left: -1.5rem; transform: rotate(180deg); transform-origin: 50% 50%; animation: sway-flip 4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
 @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(3deg) translateY(4px); } }
 @keyframes sway-flip { from { transform: rotate(178.5deg); } to { transform: rotate(182deg) translateY(4px); } }
 .teacher { isolation: isolate; }
@@ -185,13 +185,16 @@ h1 {
 .frame picture img { position: absolute; left: -5%; bottom: -3%; width: 110%; max-width: none; }
 .teacher-lead { margin-top: 1.25rem; max-width: 30rem; font-size: 1.25rem; line-height: 1.5; }
 .teacher ul { display: grid; gap: .75rem; margin-block: 1.5rem; max-width: 34rem; }
-.teacher li::before { border-color: var(--burgundy); }
+.teacher li { display: flex; align-items: center; gap: .85rem; padding-left: 0; }
+.teacher li::before { content: none; }
+.teacher li .ico { box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: .6rem; border-radius: 50%; background: var(--white); color: var(--burgundy); stroke-width: 1.8; }
 
 .frame picture { z-index: 2; box-shadow: 0 18px 40px rgb(122 0 0 / .22); }
 .frame::after { content: ""; position: absolute; inset: -24px; border: 2px dotted var(--white); border-radius: 50% 50% 10% 10% / 37% 37% 7.5% 7.5%; pointer-events: none; }
 .frame-flower { position: absolute; z-index: 3; width: 44%; }
-.ff1 { left: -15%; bottom: -9%; }
-.ff2 { right: -13%; top: 3%; width: 32%; transform: scaleX(-1) rotate(20deg); }
+.ff1 { left: -15%; bottom: -9%; animation: nod 2.8s ease-in-out infinite alternate; }
+.ff2 { right: -13%; top: 3%; width: 32%; transform: scaleX(-1) rotate(20deg); animation: nod 2.3s ease-in-out infinite alternate-reverse; }
+@keyframes nod { from { rotate: -5deg; translate: 0 -2px; } to { rotate: 6deg; translate: 0 3px; } }
 
 /* Не күтеді */
 .included { padding-block: var(--gap); }
@@ -199,7 +202,8 @@ h1 {
 .included-head p { margin-top: .5rem; font: 700 clamp(1.25rem, 2.4vw, 1.625rem)/1.3 var(--slide); }
 .included ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 1.5rem; margin-top: 2.5rem; }
 .included li { display: flex; align-items: center; gap: 1rem; width: 100%; font-size: 1.125rem; line-height: 1.4; }
-.included .ico { box-sizing: content-box; width: 1.75rem; height: 1.75rem; padding: .85rem; border-radius: 50%; background: var(--blush); color: var(--burgundy); stroke-width: 1.5; }
+.included .ico { box-sizing: content-box; width: 1.75rem; height: 1.75rem; padding: .85rem; border-radius: 50%; background: var(--blush); color: var(--burgundy); stroke-width: 1.5; transition: background-color .25s, color .25s, transform .25s; }
+.included li:hover .ico { background: var(--burgundy); color: var(--white); transform: scale(1.12); }
 
 /* Баға */
 .price { background: var(--blush); padding-block: var(--gap); }
@@ -209,7 +213,7 @@ h1 {
 .price-old { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; font-size: 1.5rem; }
 .price-old s { text-decoration-color: #c00000; text-decoration-thickness: 2px; }
 .price-off { padding: .2rem .8rem; border-radius: 999px; background: var(--rose); color: var(--burgundy); font-size: 1.0625rem; font-weight: 700; }
-.price-now { margin-top: .35rem; font: 400 clamp(2.75rem, 6vw, 4.25rem)/1.1 var(--display); white-space: nowrap; }
+.price-now { color: #0f7a3f; margin-top: .35rem; font: 400 clamp(2.75rem, 6vw, 4.25rem)/1.1 var(--display); white-space: nowrap; }
 .btn-long { display: block; }
 .price ol { margin-block: 1.75rem; padding-left: 1.4rem; display: grid; gap: .4rem; }
 .price li a, .price figcaption a { font-weight: 600; text-underline-offset: .2em; }
@@ -264,6 +268,7 @@ footer { background: var(--navy); color: var(--white); padding-block: 3.5rem; }
 footer :focus-visible { outline-color: var(--gold); }
 .motto { position: relative; max-width: 32rem; margin: 0 auto; padding-top: 3.25rem; text-align: center; }
 .motto::before { content: "“"; position: absolute; top: 0; left: 0; right: 0; color: var(--gold); font: 400 6rem/1 var(--display); }
+.motto::after { content: "”"; display: block; height: 2.75rem; margin-top: .75rem; color: var(--gold); font: 400 6rem/1 var(--display); }
 .motto p { font: italic 600 clamp(1.375rem, 3vw, 2rem)/1.4 var(--slide); text-wrap: balance; }
 .contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 4rem; }
 .contacts a { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
@@ -276,6 +281,7 @@ footer :focus-visible { outline-color: var(--gold); }
 .brand-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .25); font-size: .9375rem; text-align: center; }
 .legal p + p { margin-top: .35rem; }
+.heart { margin-left: .2rem; color: var(--white); font-size: 1rem; }
 .legal a { font-weight: 600; text-underline-offset: .2em; }
 
 .sticky {
@@ -320,6 +326,17 @@ footer :focus-visible { outline-color: var(--gold); }
 /* Бөлімдердің баяу ашылуы: script.js .reveal және .in кластарын қосады */
 .reveal { opacity: 0; translate: 0 28px; transition: opacity .8s ease-out var(--d, 0s), translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }
 .reveal.in { opacity: 1; translate: none; }
+@media (max-width: 959px) {
+  .hero-grid { gap: 3.5rem; padding-top: 4rem; }
+}
+@media (max-width: 699px) {
+  .frame { width: min(100% - 5rem, 260px); }
+  .teacher-text .btn-ico { display: flex; width: fit-content; margin-left: auto; }
+  .price-grid { text-align: center; }
+  .price-note { flex-direction: column; gap: .4rem; margin-inline: auto; }
+  .price-old { justify-content: center; }
+  .price ol { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
